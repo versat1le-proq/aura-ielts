@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AURA IELTS — Premium Prep</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%231a73e8'/%3E%3C/linearGradient%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='1.4'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%23ffffff'/%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='3.4' stroke-linecap='round'%3E%3Ccircle cx='32' cy='32' r='15' opacity='.35' filter='url(%23b)'/%3E%3Cpath d='M20 40 Q32 14 44 40'/%3E%3Cpath d='M24 40 Q32 24 40 40' opacity='.6'/%3E%3Ccircle cx='32' cy='44' r='2.6' fill='url(%23g)' stroke='none'/%3E%3C/g%3E%3C/svg%3E" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+  /* ============ THEME / TOKENS ============ */
+  :root {
+    --bg:        #f6f7f9;
+    --surface:   #ffffff;
+    --surface-2: #f1f3f7;
+    --line:      #e9ecef;
+    --line-soft: #f0f2f5;
+    --text:      #1d2026;     /* графит */
+    --text-dim:  #5e6470;
+    --text-mute: #9aa0ad;
+    --accent:    #4f46e5;     /* royal indigo */
+    --accent-2:  #1a73e8;     /* royal blue */
+    --accent-soft: #eef0fe;
+    --ok:        #16a34a;
+    --warn:      #d97706;
+    --bad:       #dc2626;
+    --fire:      #f97316;
+    --radius:    16px;
+    --shadow:    0 10px 30px rgba(0,0,0,.03);
+    --shadow-lg: 0 18px 48px rgba(29,32,38,.07);
+    --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    --sans: "Plus Jakarta Sans", -apple-system, "Segoe UI", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.55;
+    letter-spacing: -.01em;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    overflow: hidden;
+  }
+  ::selection { background: var(--accent-soft); color: var(--accent); }
+
+  /* ============ SIDEBAR ============ */
+  .sidebar {
+    width: 264px;
+    flex-shrink: 0;
+    height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    padding: 26px 18px;
+    gap: 26px;
+  }
+  .logo { display: flex; align-items: center; gap: 11px; padding: 0 8px; user-select: none; }
+  .logo-mark {
+    width: 38px; height: 38px; border-radius: 11px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center;
+    box-shadow: 0 8px 20px -6px var(--accent);
+    position: relative; overflow: hidden;
+  }
+  .logo-mark svg { width: 24px; height: 24px; }
+  .logo-text { font-weight: 800; font-size: 17px; letter-spacing: -.02em; }
+  .logo-text span { color: var(--accent); }
+  .logo-text small { display: block; font-family: var(--mono); font-size: 9px;
+                     letter-spacing: 2.5px; color: var(--text-mute); font-weight: 500; margin-top: 1px; }
+
+  .nav { display: flex; flex-direction: column; gap: 3px; }
+  .nav-label {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px;
+    color: var(--text-mute); text-transform: uppercase; padding: 4px 12px 8px; font-weight: 600;
+  }
+  .nav-btn {
+    position: relative; display: flex; align-items: center; gap: 12px;
+    padding: 11px 12px; border: 1px solid transparent; border-radius: 11px;
+    background: transparent; color: var(--text-dim);
+    font-family: var(--sans); font-size: 14px; font-weight: 500;
+    cursor: pointer; text-align: left; width: 100%;
+    transition: all .15s ease;
+  }
+  .nav-btn .ico { font-size: 16px; width: 20px; text-align: center; }
+  .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+  .nav-btn.active {
+    background: var(--accent-soft); color: var(--accent); font-weight: 600;
+  }
+  .nav-btn.active::before {
+    content: ""; position: absolute; left: 4px; top: 50%;
+    width: 3px; height: 18px; border-radius: 3px;
+    background: var(--accent); transform: translateY(-50%);
+  }
+
+  .sidebar-foot {
+    margin-top: auto; padding: 16px;
+    border: 1px solid var(--line); border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent-soft), #fff);
+    font-size: 12px; color: var(--text-dim);
+  }
+  .sidebar-foot b { color: var(--accent); font-family: var(--mono); }
+  .sidebar-foot .goal { font-weight: 700; color: var(--text); font-size: 13px; margin-bottom: 4px; }
+
+  /* ============ MAIN ============ */
+  .main { flex: 1; height: 100vh; overflow-y: auto; }
+  .main::-webkit-scrollbar { width: 10px; }
+  .main::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; }
+  .main::-webkit-scrollbar-track { background: transparent; }
+
+  /* ============ TOPBAR ============ */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 40px; background: rgba(246,247,249,.8);
+    backdrop-filter: saturate(160%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-left { font-family: var(--mono); font-size: 12px; color: var(--text-mute); letter-spacing: .5px; }
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+  .pill {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border: 1px solid var(--line); border-radius: 30px;
+    background: var(--surface); font-size: 13px; font-weight: 500; color: var(--text-dim);
+    cursor: pointer; transition: all .15s ease;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); box-shadow: var(--shadow); }
+  .pill.sat { color: var(--accent); border-color: var(--accent-soft); background: var(--accent-soft); }
+  .profile {
+    display: flex; align-items: center; gap: 11px;
+    padding: 6px 14px 6px 6px; border: 1px solid var(--line);
+    border-radius: 40px; background: var(--surface); cursor: pointer;
+    transition: all .15s ease;
+  }
+  .profile:hover { box-shadow: var(--shadow-lg); }
+  .avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px;
+    box-shadow: 0 6px 16px -6px var(--accent);
+  }
+  .profile .p-name { font-size: 13px; font-weight: 700; line-height: 1.2; }
+  .profile .p-xp { font-family: var(--mono); font-size: 10px; color: var(--text-mute); }
+
+  .content { padding: 32px 40px 80px; }
+
+  .view { display: none; animation: fade .3s ease; }
+  .view.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .page-head { margin-bottom: 28px; }
+  .page-head h1 { font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
+  .page-head p { color: var(--text-dim); margin-top: 6px; }
+  .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 2px;
+            color: var(--accent); text-transform: uppercase; margin-bottom: 10px; font-weight: 600; }
+
+  /* ============ CARDS / GRID ============ */
+  .grid { display: grid; gap: 16px; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-2 { grid-template-columns: 1.5fr 1fr; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 22px;
+    box-shadow: var(--shadow);
+    transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+  }
+  .card.click { cursor: pointer; }
+  .card.click:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: #dfe3ea; }
+  .stat-label { font-family: var(--mono); font-size: 11px; letter-spacing: 1px;
+                color: var(--text-mute); text-transform: uppercase; font-weight: 600; }
+  .stat-val { font-size: 38px; font-weight: 800; margin-top: 10px; letter-spacing: -.04em; }
+  .stat-val small { font-size: 16px; color: var(--text-mute); font-weight: 500; }
+  .stat-sub { font-size: 12px; color: var(--text-mute); margin-top: 6px; }
+  .stat-sub.up { color: var(--ok); font-weight: 600; }
+
+  /* streak widget */
+  .streak-card { display: flex; align-items: center; gap: 18px; }
+  .fire {
+    font-size: 46px; line-height: 1;
+    filter: drop-shadow(0 4px 10px rgba(249,115,22,.4));
+    animation: flame 1.6s ease-in-out infinite;
+  }
+  @keyframes flame {
+    0%,100% { transform: scale(1) rotate(-2deg); }
+    50%     { transform: scale(1.12) rotate(2deg); }
+  }
+  .streak-num { font-size: 40px; font-weight: 800; letter-spacing: -.04em; }
+  .streak-num span { font-size: 15px; color: var(--text-mute); font-weight: 600; }
+  .streak-dots { display: flex; gap: 6px; margin-top: 8px; }
+  .streak-dots i {
+    width: 22px; height: 6px; border-radius: 6px; background: var(--line); display: block;
+  }
+  .streak-dots i.on { background: linear-gradient(90deg, var(--fire), #fbbf24); }
+
+  .tip {
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--accent-soft), #fff);
+    padding: 24px; box-shadow: var(--shadow);
+  }
+  .tip .kicker { margin-bottom: 8px; }
+  .tip h3 { font-size: 18px; margin-bottom: 8px; font-weight: 700; }
+  .tip p { color: var(--text-dim); }
+
+  /* homework */
+  .hw-row { display: flex; align-items: center; gap: 14px; padding: 14px 0;
+            border-bottom: 1px solid var(--line-soft); }
+  .hw-row:last-child { border-bottom: none; }
+  .hw-check {
+    width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--line);
+    flex-shrink: 0; cursor: pointer; display: grid; place-items: center;
+    color: transparent; font-size: 13px; transition: all .15s ease;
+  }
+  .hw-check.done { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .hw-body { flex: 1; }
+  .hw-title { font-size: 14px; font-weight: 600; }
+  .hw-row.done .hw-title { text-decoration: line-through; color: var(--text-mute); }
+  .hw-meta { font-family: var(--mono); font-size: 11px; color: var(--text-mute); margin-top: 2px; }
+  .hw-due { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 4px 10px;
+            border-radius: 20px; }
+  .hw-due.soon { color: var(--bad); background: #fdecec; }
+  .hw-due.ok   { color: var(--warn); background: #fef3e2; }
+
+  /* history */
+  .history { margin-top: 4px; }
+  .hist-row { display: flex; justify-content: space-between; align-items: center;
+              padding: 12px 0; border-bottom: 1px solid var(--line-soft); font-size: 13px; }
+  .hist-row:last-child { border-bottom: none; }
+  .hist-row .h-left { display: flex; align-items: center; gap: 10px; }
+  .hist-row .h-mod { font-family: var(--mono); font-size: 11px; color: var(--text-mute); }
+  .hist-row .h-score { font-family: var(--mono); font-weight: 700; }
+  .hist-empty { color: var(--text-mute); font-size: 13px; padding: 8px 0; }
+
+  /* ============ BUTTONS ============ */
+  .btn {
+    font-family: var(--sans); font-size: 14px; font-weight: 600;
+    padding: 11px 20px; border-radius: 11px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    cursor: pointer; transition: all .15s ease;
+  }
+  .btn:hover { border-color: #d7dbe3; box-shadow: var(--shadow); }
+  .btn.primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; border-color: transparent;
+  }
+  .btn.primary:hover { box-shadow: 0 10px 26px -8px var(--accent); transform: translateY(-1px); }
+  .btn.ghost { background: transparent; }
+  .btn.ai { color: var(--accent); border-color: var(--accent-soft); background: var(--accent-soft); }
+  .btn.ai:hover { background: #e6e9fd; border-color: var(--accent); }
+  .btn.rec.live { background: var(--bad); color: #fff; border-color: var(--bad); animation: recpulse 1.2s infinite; }
+  @keyframes recpulse { 50% { box-shadow: 0 0 0 6px rgba(220,38,38,.16); } }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+  /* ============ TOAST ============ */
+  .toast {
+    position: fixed; bottom: 32px; left: 50%;
+    transform: translateX(-50%) translateY(24px);
+    background: var(--surface); border: 1px solid var(--accent-soft);
+    border-radius: 14px; padding: 14px 22px;
+    font-size: 14px; font-weight: 600; color: var(--text);
+    display: flex; align-items: center; gap: 11px;
+    opacity: 0; pointer-events: none;
+    box-shadow: 0 0 0 4px rgba(79,70,229,.06), 0 0 50px -8px var(--accent), var(--shadow-lg);
+    transition: opacity .3s ease, transform .35s cubic-bezier(.2,.9,.3,1.3);
+    z-index: 9999;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+  .toast .t-ico {
+    width: 24px; height: 24px; border-radius: 50%;
+    display: grid; place-items: center; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; font-weight: 700; font-size: 13px;
+    box-shadow: 0 0 18px -2px var(--accent);
+  }
+  .toast b { color: var(--accent); }
+
+  /* chips */
+  .chips { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .chip { font-family: var(--mono); font-size: 12px; font-weight: 500;
+          padding: 8px 15px; border-radius: 30px; border: 1px solid var(--line);
+          background: var(--surface); color: var(--text-dim); cursor: pointer; transition: all .15s ease; }
+  .chip:hover { color: var(--accent); border-color: var(--accent-soft); }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+
+  /* ============ READING ============ */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .passage { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+             padding: 28px; max-height: 70vh; overflow-y: auto; box-shadow: var(--shadow); }
+  .passage h3 { font-size: 19px; margin-bottom: 14px; font-weight: 700; }
+  .passage p { color: var(--text-dim); margin-bottom: 14px; }
+  .passage p b { color: var(--text); font-weight: 700; }
+
+  .questions { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+               padding: 24px; box-shadow: var(--shadow); }
+  .q { padding: 16px 0; border-bottom: 1px solid var(--line-soft); }
+  .q:last-of-type { border-bottom: none; }
+  .q-text { font-size: 14px; margin-bottom: 12px; font-weight: 500; }
+  .q-text b { font-family: var(--mono); color: var(--accent); margin-right: 6px; }
+  .opt { display: flex; align-items: center; gap: 10px; padding: 9px 13px;
+         border: 1px solid var(--line); border-radius: 10px; margin-bottom: 7px;
+         cursor: pointer; transition: all .13s ease; font-size: 14px; }
+  .opt:hover { border-color: var(--accent-soft); background: var(--surface-2); }
+  .opt input { accent-color: var(--accent); cursor: pointer; }
+  .opt.correct { border-color: var(--ok); background: #effdf3; }
+  .opt.wrong   { border-color: var(--bad); background: #fdecec; }
+  .fill { width: 100%; padding: 10px 13px; background: var(--surface-2);
+          border: 1px solid var(--line); border-radius: 10px; color: var(--text);
+          font-family: var(--mono); font-size: 14px; }
+  .fill:focus { outline: none; border-color: var(--accent); background: #fff; }
+  .fill.correct { border-color: var(--ok); background: #effdf3; }
+  .fill.wrong   { border-color: var(--bad); background: #fdecec; }
+  .result-bar { margin-top: 18px; padding: 14px 18px; border-radius: 12px;
+                border: 1px solid var(--line); display: none; align-items: center;
+                justify-content: space-between; font-family: var(--mono); }
+  .result-bar.show { display: flex; }
+  .result-bar .score { font-size: 22px; font-weight: 700; }
+
+  /* ============ LISTENING ============ */
+  .player { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+            padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow); }
+  .player audio { width: 100%; margin-top: 14px; }
+  .player .meta { font-family: var(--mono); font-size: 12px; color: var(--text-mute); }
+  .player h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+  .audio-tools { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  .audio-note { font-size: 12px; color: var(--text-mute); }
+  .upload-label { font-size: 13px; font-weight: 600; color: var(--accent); cursor: pointer;
+                  border: 1px dashed var(--accent-soft); padding: 8px 14px; border-radius: 10px; }
+  .upload-label:hover { background: var(--accent-soft); }
+  .upload-label input { display: none; }
+
+  /* ============ WRITING ============ */
+  .essay { width: 100%; min-height: 340px; resize: vertical;
+           background: var(--surface); border: 1px solid var(--line);
+           border-radius: var(--radius); padding: 22px; color: var(--text);
+           font-family: var(--sans); font-size: 15px; line-height: 1.7; box-shadow: var(--shadow); }
+  .essay:focus { outline: none; border-color: var(--accent); }
+  .essay::placeholder { color: var(--text-mute); }
+  .writing-bar { display: flex; gap: 12px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  .counter { font-family: var(--mono); font-size: 13px; padding: 9px 16px;
+             border: 1px solid var(--line); border-radius: 11px; color: var(--text-dim); background: var(--surface); }
+  .counter b { color: var(--accent); font-size: 16px; }
+  .counter.ok b { color: var(--ok); }
+  .saved-note { font-family: var(--mono); font-size: 11px; color: var(--text-mute); margin-left: 4px; }
+
+  /* ============ SPEAKING ============ */
+  .cue { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+         padding: 28px; max-width: 700px; box-shadow: var(--shadow); }
+  .cue .kicker { margin-bottom: 12px; }
+  .cue h3 { font-size: 21px; margin-bottom: 16px; line-height: 1.3; font-weight: 700; }
+  .cue ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .cue li { color: var(--text-dim); padding-left: 18px; position: relative; }
+  .cue li::before { content: "–"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .speak-timer { font-family: var(--mono); font-size: 64px; font-weight: 800; letter-spacing: 1px;
+                 margin: 18px 0; text-align: center; }
+  .speak-timer.prep { color: var(--accent); }
+  .speak-timer.answer { color: var(--ok); }
+  .speak-phase { text-align: center; font-family: var(--mono); font-size: 12px; letter-spacing: 2px;
+                 color: var(--text-mute); text-transform: uppercase; }
+  .speak-controls { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+  .transcript { margin-top: 20px; padding: 18px; border: 1px solid var(--line); border-radius: 13px;
+                background: var(--surface-2); min-height: 90px; font-size: 15px; line-height: 1.7; }
+  .transcript .t-label { font-family: var(--mono); font-size: 10px; letter-spacing: 1.5px;
+                         color: var(--text-mute); text-transform: uppercase; display: block; margin-bottom: 8px; font-weight: 600; }
+  .transcript .final { color: var(--text); }
+  .transcript .interim { color: var(--text-mute); font-style: italic; }
+  .transcript .placeholder { color: var(--text-mute); }
+  .part3 { margin-top: 18px; }
+  .part3 .kicker { margin-bottom: 10px; }
+  .part3-q { display: flex; align-items: center; gap: 10px; padding: 10px 0;
+             border-bottom: 1px solid var(--line-soft); font-size: 14px; color: var(--text-dim); }
+  .part3-q:last-child { border-bottom: none; }
+  .mini-speak { background: var(--surface); border: 1px solid var(--line); color: var(--accent);
+                border-radius: 9px; width: 32px; height: 32px; cursor: pointer; flex-shrink: 0; transition: all .15s ease; }
+  .mini-speak:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* ============ TASK BANK ============ */
+  .bank-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
+  .bank-item { display: flex; justify-content: space-between; align-items: center; }
+  .bank-item .meta { font-family: var(--mono); font-size: 11px; color: var(--text-mute); margin-top:2px; }
+  .tag { font-family: var(--mono); font-size: 10px; letter-spacing: .5px; font-weight: 700;
+         padding: 4px 10px; border-radius: 20px; }
+  .tag.hard { color: var(--bad); background: #fdecec; }
+  .tag.med  { color: var(--accent); background: var(--accent-soft); }
+  .tag.easy { color: var(--ok); background: #effdf3; }
+
+  /* ============ SIMULATOR ============ */
+  .sim-stage { text-align: center; padding: 40px 0; }
+  .sim-clock { font-family: var(--mono); font-size: 92px; font-weight: 800; letter-spacing: 3px; margin: 10px 0 4px; }
+  .sim-clock.danger { color: var(--bad); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: .55; } }
+  .sim-status { font-family: var(--mono); font-size: 12px; letter-spacing: 2px; color: var(--text-mute);
+                text-transform: uppercase; margin-bottom: 26px; font-weight: 600; }
+  .sim-controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .sim-modules { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 40px; }
+  .sim-mod { border: 1px solid var(--line); border-radius: 12px; padding: 16px; font-family: var(--mono);
+             font-size: 12px; color: var(--text-mute); text-align: center; transition: all .2s ease; background: var(--surface); }
+  .sim-mod.live { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 8px 24px -12px var(--accent); }
+
+  @media (max-width: 1040px) {
+    .grid-3, .split, .grid-2, .bank-grid, .sim-modules { grid-template-columns: 1fr; }
+    .sidebar { width: 210px; }
+    .content, .topbar { padding-left: 22px; padding-right: 22px; }
+    .sim-clock { font-size: 60px; }
+    .profile .p-info { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round">
+          <path d="M20 42 Q32 14 44 42"/><path d="M25 42 Q32 26 39 42" opacity=".6"/>
+          <circle cx="32" cy="45" r="2.6" fill="#fff" stroke="none"/>
+        </svg>
+      </div>
+      <div class="logo-text">AURA<span> IELTS</span><small>PREMIUM PREP</small></div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">Workspace</div>
+      <button class="nav-btn active" data-view="dashboard"><span class="ico">📊</span> Дашборд</button>
+      <button class="nav-btn" data-view="listening"><span class="ico">🎧</span> Listening</button>
+      <button class="nav-btn" data-view="reading"><span class="ico">📖</span> Reading</button>
+      <button class="nav-btn" data-view="writing"><span class="ico">✍️</span> Writing</button>
+      <button class="nav-btn" data-view="speaking"><span class="ico">🗣️</span> Speaking</button>
+      <div class="nav-label" style="margin-top:14px">Practice</div>
+      <button class="nav-btn" data-view="bank"><span class="ico">🧠</span> Банк задач</button>
+      <button class="nav-btn" data-view="simulator"><span class="ico">⏱️</span> Симулятор теста</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="goal">🎯 Цель: Band 8.0</div>
+      До экзамена: <b id="footDays">42</b> дн.
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-left">AURA<span style="color:var(--accent)">.</span>IELTS / Dashboard</div>
+      <div class="topbar-right">
+        <div class="pill" onclick="shareLink()">🔗 Поделиться</div>
+        <div class="pill sat" onclick="toggleSAT()" id="satPill">🎓 SAT Prep</div>
+        <div class="profile" onclick="showToast('👤 Профиль: Dias T. · Level 7')">
+          <div class="avatar">DT</div>
+          <div class="p-info">
+            <div class="p-name">Dias T.</div>
+            <div class="p-xp">Lvl 7 · 3 420 XP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section class="view active" id="dashboard">
+        <div class="page-head">
+          <div class="kicker">Overview</div>
+          <h1>С возвращением, Dias 👋</h1>
+          <p>Твой прогресс по подготовке к IELTS Academic. Не теряй стрик.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="card streak-card click">
+            <div class="fire">🔥</div>
+            <div>
+              <div class="streak-num" id="streakNum">1<span> дней подряд</span></div>
+              <div class="streak-dots" id="streakDots"></div>
+            </div>
+          </div>
+          <div class="card click">
+            <div class="stat-label">Средний балл</div>
+            <div class="stat-val" id="avgScore">—</div>
+            <div class="stat-sub" id="avgSub">Пройди тест в Reading/Listening</div>
+          </div>
+          <div class="card click">
+            <div class="stat-label">До экзамена</div>
+            <div class="stat-val" id="dashDays">42 <small>дн.</small></div>
+            <div class="stat-sub">11 авг 2026</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:16px">
+          <div class="card">
+            <div class="stat-label" style="margin-bottom:14px">📋 Домашнее задание</div>
+            <div id="homeworkList"></div>
+          </div>
+          <div class="tip">
+            <div class="kicker">Совет дня</div>
+            <h3 id="tipTitle"></h3>
+            <p id="tipBody"></p>
+            <button class="btn ghost" style="margin-top:16px" onclick="nextTip()">Следующий совет →</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="stat-label" style="margin-bottom:6px">📈 История тестов · решено: <span id="testsDone">0</span></div>
+          <div class="history" id="historyList"></div>
+        </div>
+      </section>
+
+      <!-- LISTENING -->
+      <section class="view" id="listening">
+        <div class="page-head">
+          <div class="kicker">Section 3 · Academic Discussion</div>
+          <h1>🎧 Listening Practice</h1>
+          <p>Реальное аудио в плеере. Слушай, заполняй бланк, проверяй. Можно загрузить свой mp3 (например, официальный Cambridge-тест).</p>
+        </div>
+
+        <div class="player">
+          <h3 id="audioTitle">Academic Listening — Study Skills Tutorial</h3>
+          <div class="meta" id="audioSrcNote">Источник: открытая аудио-база (Archive.org)</div>
+          <audio id="player" controls preload="metadata" crossorigin="anonymous"
+                 src="https://archive.org/download/ttc-improve-your-listening-comprehension/01.mp3"></audio>
+          <div class="audio-tools">
+            <label class="upload-label">⬆ Загрузить свой mp3
+              <input type="file" accept="audio/*" onchange="loadOwnAudio(event)" />
+            </label>
+            <span class="audio-note">Если внешнее аудио не грузится — подсунь локальный файл, плеер заработает офлайн.</span>
+          </div>
+        </div>
+
+        <div class="questions" id="listenForm">
+          <div class="q">
+            <div class="q-text"><b>Q1</b> The speaker says effective listening is an active, not a ___ , process.</div>
+            <input class="fill" data-answer="passive" placeholder="одно слово..." />
+          </div>
+          <div class="q">
+            <div class="q-text"><b>Q2</b> One key technique mentioned is taking structured ___ while listening.</div>
+            <input class="fill" data-answer="notes" placeholder="одно слово..." />
+          </div>
+          <div class="q">
+            <div class="q-text"><b>Q3</b> Which is recommended to improve comprehension?</div>
+            <label class="opt"><input type="radio" name="l3" value="a" data-correct /> Predicting what comes next</label>
+            <label class="opt"><input type="radio" name="l3" value="b" /> Memorising every word</label>
+            <label class="opt"><input type="radio" name="l3" value="c" /> Translating in your head</label>
+          </div>
+          <div class="q">
+            <div class="q-text"><b>Q4</b> The speaker advises listening to a variety of ___ to train your ear.</div>
+            <input class="fill" data-answer="accents" placeholder="одно слово..." />
+          </div>
+          <div class="q">
+            <div class="q-text"><b>Q5</b> What should you focus on first, according to the talk?</div>
+            <label class="opt"><input type="radio" name="l5" value="a" /> Individual sounds</label>
+            <label class="opt"><input type="radio" name="l5" value="b" data-correct /> The main idea / gist</label>
+            <label class="opt"><input type="radio" name="l5" value="c" /> Grammar of each sentence</label>
+          </div>
+          <button class="btn primary" style="margin-top:16px" onclick="checkFill('listenForm','lisResult','Listening')">Проверить ответы</button>
+          <div class="result-bar" id="lisResult"><span>Результат</span><span class="score">0/5</span></div>
+        </div>
+      </section>
+
+      <!-- READING -->
+      <section class="view" id="reading">
+        <div class="page-head">
+          <div class="kicker">Academic · Passage</div>
+          <h1>📖 Reading Practice</h1>
+          <p>Выбери пассаж, прочитай текст и ответь на вопросы. Затем нажми «Проверить».</p>
+        </div>
+        <div class="chips" id="readingChips"></div>
+        <div class="split">
+          <article class="passage" id="passageBox"></article>
+          <div class="questions" id="readForm"></div>
+        </div>
+      </section>
+
+      <!-- WRITING -->
+      <section class="view" id="writing">
+        <div class="page-head">
+          <div class="kicker">Task 2 · Essay</div>
+          <h1>✍️ Writing Practice</h1>
+        </div>
+        <div class="card" style="margin-bottom:18px">
+          <div class="stat-label">Question</div>
+          <p style="margin-top:8px; color:var(--text-dim)" id="essayPrompt">
+            Some people believe that technology has made our lives more complex, while others
+            think it has simplified everyday tasks. Discuss both views and give your own opinion.
+            <b style="color:var(--text)"> Write at least 250 words.</b>
+          </p>
+        </div>
+
+        <textarea class="essay" id="essay" placeholder="Начни писать своё эссе здесь... счётчик слов обновляется на лету. Текст автосохраняется в браузере."></textarea>
+        <div class="writing-bar">
+          <div class="counter" id="wordCounter">Слов: <b>0</b> / 250</div>
+          <div class="counter">Символов: <b id="charCount">0</b></div>
+          <div class="counter">Прим. время: <b id="readTime">0</b> мин</div>
+          <button class="btn primary" onclick="downloadEssay()">⬇ Скачать (.txt)</button>
+          <button class="btn ai" onclick="copyWritingPrompt()">🤖 Copy AI Prompt</button>
+          <button class="btn ghost" onclick="clearEssay()">Очистить</button>
+          <span class="saved-note" id="savedNote"></span>
+        </div>
+      </section>
+
+      <!-- SPEAKING -->
+      <section class="view" id="speaking">
+        <div class="page-head">
+          <div class="kicker">Part 2 · Cue Card</div>
+          <h1>🗣️ Speaking Practice</h1>
+          <p>1 мин подготовки → 2 мин ответа. Включи микрофон, чтобы видеть транскрипт своей речи.</p>
+        </div>
+
+        <div class="cue">
+          <div class="kicker">Тема</div>
+          <h3 id="cueTitle">Describe a skill you would like to learn.</h3>
+          <ul id="cuePoints"></ul>
+
+          <div class="speak-timer prep" id="speakTimer">01:00</div>
+          <div class="speak-phase" id="speakPhase">Нажми «Старт», чтобы начать подготовку</div>
+
+          <div class="speak-controls">
+            <button class="btn primary" id="speakStart" onclick="startSpeaking()">Старт подготовки</button>
+            <button class="btn rec" id="micBtn" onclick="toggleMic()">🎙️ Включить микрофон</button>
+            <button class="btn ghost" onclick="speakCue()">🔊 Зачитать тему</button>
+            <button class="btn ghost" onclick="resetSpeaking()">Сброс</button>
+            <button class="btn ghost" onclick="nextCue()">Новая тема →</button>
+          </div>
+
+          <div class="transcript" id="transcript">
+            <span class="t-label">Транскрипт (Web Speech)</span>
+            <span class="placeholder">Включи микрофон и начни говорить по-английски — здесь появится распознанный текст.</span>
+          </div>
+          <div style="margin-top:12px">
+            <button class="btn ai" onclick="copySpeechPrompt()">🤖 Оценить транскрипт · Copy Speech AI Prompt</button>
+          </div>
+
+          <div class="part3">
+            <div class="kicker">Part 3 · Follow-up</div>
+            <div id="part3List"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASK BANK -->
+      <section class="view" id="bank">
+        <div class="page-head">
+          <div class="kicker">Library</div>
+          <h1>🧠 Банк задач</h1>
+          <p>Точечная отработка по навыкам. Кликни карточку, чтобы перейти к нужному заданию.</p>
+        </div>
+        <div class="bank-grid" id="bankGrid"></div>
+      </section>
+
+      <!-- SIMULATOR -->
+      <section class="view" id="simulator">
+        <div class="page-head">
+          <div class="kicker">Full Mock</div>
+          <h1>⏱️ Симулятор теста</h1>
+          <p>Режим реального экзамена. 60 минут на полный прогон. Без пауз — как на настоящем IELTS.</p>
+        </div>
+        <div class="card">
+          <div class="sim-stage">
+            <div class="sim-status" id="simStatus">Готов к запуску</div>
+            <div class="sim-clock" id="simClock">60:00</div>
+            <div class="sim-controls">
+              <button class="btn primary" id="simStart" onclick="startSim()">▶ Начать экзамен</button>
+              <button class="btn ghost" id="simPause" onclick="pauseSim()" disabled>⏸ Пауза</button>
+              <button class="btn ghost" onclick="resetSim()">↺ Сброс</button>
+            </div>
+            <div class="sim-modules">
+              <div class="sim-mod" id="mod-0">Listening</div>
+              <div class="sim-mod" id="mod-1">Reading</div>
+              <div class="sim-mod" id="mod-2">Writing</div>
+              <div class="sim-mod" id="mod-3">Speaking</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" id="toast"><span class="t-ico">✓</span><span id="toastMsg"></span></div>
+
+<script>
+  /* ============ STORAGE ============ */
+  const LS = { essay: 'aura_essay', history: 'aura_history', streak: 'aura_streak', hw: 'aura_hw' };
+  const loadJSON = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch { return def; } };
+  const saveJSON = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+  /* ============ TOAST + CLIPBOARD ============ */
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastMsg').innerHTML = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+  async function copyToClipboard(text, okMsg, errMsg) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        document.execCommand('copy'); ta.remove();
+      }
+      showToast(okMsg);
+    } catch { showToast(errMsg || '⚠️ Не удалось скопировать'); }
+  }
+
+  /* ============ TAB SWITCHING ============ */
+  const buttons = document.querySelectorAll('.nav-btn');
+  const views   = document.querySelectorAll('.view');
+  function switchView(id) {
+    views.forEach(v => v.classList.toggle('active', v.id === id));
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.view === id));
+    const label = (document.querySelector(`.nav-btn[data-view="${id}"]`).textContent || '').trim();
+    document.querySelector('.topbar-left').innerHTML = `AURA<span style="color:var(--accent)">.</span>IELTS / ${label}`;
+    document.querySelector('.main').scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  buttons.forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+
+  /* ============ TOPBAR ACTIONS ============ */
+  function shareLink() {
+    const url = window.location.href.startsWith('http') ? window.location.href : 'https://aura-ielts.app';
+    copyToClipboard(url, '🔗 <b>Ссылка</b> скопирована! Кидай друзьям в Telegram.', '⚠️ Не удалось');
+  }
+  let satMode = false;
+  function toggleSAT() {
+    satMode = !satMode;
+    document.getElementById('satPill').innerHTML = satMode ? '📘 IELTS Prep' : '🎓 SAT Prep';
+    showToast(satMode ? '🎓 Переключено на <b>SAT Prep</b> (демо)' : '📘 Вернулись к <b>IELTS</b>');
+  }
+
+  /* ============ COUNTDOWN ============ */
+  const examDate = new Date('2026-08-11T09:00:00');
+  function updDays() {
+    const d = Math.max(0, Math.ceil((examDate - new Date()) / 86400000));
+    document.getElementById('dashDays').innerHTML = d + ' <small>дн.</small>';
+    document.getElementById('footDays').textContent = d;
+  }
+  updDays();
+
+  /* ============ DAILY STREAK ============ */
+  function todayKey() { return new Date().toISOString().slice(0, 10); }
+  function computeStreak() {
+    let s = loadJSON(LS.streak, { count: 0, last: null });
+    const today = todayKey();
+    if (s.last === today) { /* уже отмечен сегодня */ }
+    else {
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      s.count = (s.last === yesterday) ? s.count + 1 : 1;
+      s.last = today;
+      saveJSON(LS.streak, s);
+    }
+    return s.count;
+  }
+  function renderStreak() {
+    const n = computeStreak();
+    document.getElementById('streakNum').innerHTML = n + '<span> ' + (n === 1 ? 'день' : 'дней') + ' подряд</span>';
+    let dots = '';
+    for (let i = 0; i < 7; i++) dots += `<i class="${i < Math.min(n, 7) ? 'on' : ''}"></i>`;
+    document.getElementById('streakDots').innerHTML = dots;
+  }
+
+  /* ============ HOMEWORK ============ */
+  const homework = [
+    { id: 'hw1', title: 'Reading: пройти пассаж "AI in Medicine"', mod: 'Reading', due: 'Сегодня', soon: true },
+    { id: 'hw2', title: 'Writing: эссе Task 2 (мин. 250 слов)', mod: 'Writing', due: '2 дня', soon: false },
+    { id: 'hw3', title: 'Listening: Section 3 + проверка ответов', mod: 'Listening', due: '3 дня', soon: false },
+    { id: 'hw4', title: 'Speaking: записать 2 cue card ответа', mod: 'Speaking', due: '4 дня', soon: false },
+  ];
+  function renderHomework() {
+    const done = loadJSON(LS.hw, {});
+    document.getElementById('homeworkList').innerHTML = homework.map(h => {
+      const isDone = !!done[h.id];
+      return `<div class="hw-row ${isDone ? 'done' : ''}" data-id="${h.id}">
+        <div class="hw-check ${isDone ? 'done' : ''}">✓</div>
+        <div class="hw-body">
+          <div class="hw-title">${h.title}</div>
+          <div class="hw-meta">${h.mod}</div>
+        </div>
+        <span class="hw-due ${h.soon ? 'soon' : 'ok'}">${h.due}</span>
+      </div>`;
+    }).join('');
+    document.querySelectorAll('#homeworkList .hw-row').forEach(row => {
+      row.querySelector('.hw-check').addEventListener('click', () => {
+        const d = loadJSON(LS.hw, {});
+        d[row.dataset.id] = !d[row.dataset.id];
+        saveJSON(LS.hw, d);
+        renderHomework();
+      });
+    });
+  }
+
+  /* ============ TIPS ============ */
+  const tips = [
+    { t: 'Reading: scan, don\'t read', b: 'Сначала прочитай вопросы, потом сканируй текст в поисках ключевых слов. Не читай всё подряд — экономь время.' },
+    { t: 'Writing: structure wins', b: 'Чёткая структура (intro → 2 body → conclusion) даёт больше баллов, чем сложные слова. Coherence > vocabulary.' },
+    { t: 'Listening: predict answers', b: 'В паузе перед записью прочитай вопросы и предположи тип ответа: число, имя, дата. Мозг будет «ловить» именно его.' },
+    { t: 'Speaking: extend everything', b: 'Никогда не отвечай одним предложением. Правило: ответ + причина + пример. Минимум 3 фразы на вопрос.' },
+  ];
+  let tipIdx = 0;
+  function renderTip() {
+    document.getElementById('tipTitle').textContent = tips[tipIdx].t;
+    document.getElementById('tipBody').textContent  = tips[tipIdx].b;
+  }
+  function nextTip() { tipIdx = (tipIdx + 1) % tips.length; renderTip(); }
+
+  /* ============ DASHBOARD: history + real avg ============ */
+  function pctToBand(pct) {
+    if (pct >= 95) return 9.0; if (pct >= 87) return 8.0; if (pct >= 75) return 7.0;
+    if (pct >= 60) return 6.0; if (pct >= 45) return 5.0; if (pct >= 30) return 4.0; return 3.0;
+  }
+  function recordTest(module, correct, total) {
+    const pct  = total ? Math.round(correct / total * 100) : 0;
+    const band = pctToBand(pct);
+    const hist = loadJSON(LS.history, []);
+    hist.unshift({ module, correct, total, band, date: new Date().toISOString() });
+    saveJSON(LS.history, hist.slice(0, 30));
+    renderDashboard();
+  }
+  function renderDashboard() {
+    const hist = loadJSON(LS.history, []);
+    document.getElementById('testsDone').textContent = hist.length;
+    const avgEl = document.getElementById('avgScore');
+    const subEl = document.getElementById('avgSub');
+    if (hist.length) {
+      const avg = hist.reduce((s, h) => s + h.band, 0) / hist.length;
+      avgEl.innerHTML = avg.toFixed(1) + ' <small>/ 9.0</small>';
+      subEl.textContent = `на основе ${hist.length} ${hist.length === 1 ? 'теста' : 'тестов'}`;
+    } else { avgEl.textContent = '—'; subEl.textContent = 'Пройди тест в Reading/Listening'; }
+
+    const list = document.getElementById('historyList');
+    if (!hist.length) { list.innerHTML = '<div class="hist-empty">Пока нет пройденных тестов. Реши Reading или Listening — результат появится здесь.</div>'; return; }
+    list.innerHTML = hist.slice(0, 8).map(h => {
+      const d = new Date(h.date);
+      const when = d.toLocaleDateString('ru-RU', { day: '2-digit', month: 'short' }) + ' ' +
+                   d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+      const col = h.band >= 7 ? 'var(--ok)' : h.band >= 5.5 ? 'var(--accent)' : 'var(--bad)';
+      return `<div class="hist-row">
+        <div class="h-left"><span style="font-weight:600">${h.module}</span><span class="h-mod">${h.correct}/${h.total} · ${when}</span></div>
+        <span class="h-score" style="color:${col}">Band ${h.band.toFixed(1)}</span></div>`;
+    }).join('');
+  }
+
+  /* ============ RESULT BAR ============ */
+  function setResult(barId, correct, total) {
+    const bar = document.getElementById(barId);
+    bar.classList.add('show');
+    const pct = total ? Math.round(correct / total * 100) : 0;
+    bar.querySelector('.score').textContent = correct + '/' + total;
+    bar.querySelector('span:first-child').textContent =
+      pct >= 75 ? '🔥 Отлично!' : pct >= 50 ? '👍 Неплохо' : '📚 Подтяни';
+    bar.style.borderColor = pct >= 75 ? 'var(--ok)' : pct >= 50 ? 'var(--accent)' : 'var(--bad)';
+  }
+
+  /* ============ READING: 3 passages ============ */
+  const passages = [
+    { id: 'urban-farming', label: 'P1 · Urban Farming', title: 'The Rise of Urban Vertical Farming',
+      html: `<p>As the world's population continues to grow, feeding cities has become one of the
+        greatest logistical challenges of the modern age. <b>Vertical farming</b> — the practice
+        of growing crops in stacked layers inside controlled environments — has emerged as a
+        radical solution to this problem.</p>
+        <p>Unlike traditional agriculture, vertical farms operate indoors, often in repurposed
+        warehouses or purpose-built towers. By using <b>LED lighting</b> tuned to specific
+        wavelengths and hydroponic systems that deliver nutrients directly to plant roots,
+        these farms can produce crops year-round, regardless of weather or season.</p>
+        <p>Proponents argue that vertical farming dramatically reduces water usage — by as much
+        as 95 percent compared with conventional methods — while eliminating the need for
+        pesticides. Critics, however, point to the enormous energy demands of artificial lighting.</p>
+        <p>Despite these concerns, investment in the sector has surged. Major cities from
+        Singapore to Chicago now host commercial vertical farms, and analysts predict the
+        market will exceed twenty billion dollars within the decade.</p>`,
+      questions: [
+        { type: 'radio', text: 'What is the main subject of the passage?',
+          opts: ['Traditional outdoor farming', 'Growing crops in stacked indoor layers', 'The global water crisis'], correct: 1 },
+        { type: 'radio', text: 'Vertical farms can reduce water usage by up to:',
+          opts: ['50 percent', '75 percent', '95 percent'], correct: 2 },
+        { type: 'radio', text: 'What is a key criticism of vertical farming?',
+          opts: ['High energy demand from artificial lighting', 'Heavy reliance on pesticides', 'Dependence on seasonal weather'], correct: 0 },
+        { type: 'fill', text: 'Complete: Analysts predict the market will exceed ___ billion dollars.', answer: 'twenty' } ] },
+    { id: 'ai-medicine', label: 'P2 · AI in Medicine', title: 'Artificial Intelligence in Modern Medicine',
+      html: `<p>Over the past decade, <b>artificial intelligence</b> has moved from research labs into
+        hospitals, transforming the way doctors diagnose and treat disease. Machine-learning
+        systems can now analyse medical images with an accuracy that, in some studies, rivals
+        or exceeds that of experienced radiologists.</p>
+        <p>One of the most promising applications is in <b>early detection</b>. Algorithms trained
+        on millions of mammograms have been shown to flag breast cancer up to two years before
+        it would typically be diagnosed.</p>
+        <p>AI is also reshaping drug discovery. Tasks that once took chemists years can now be
+        narrowed down in weeks, as models predict how molecules will behave inside the body.</p>
+        <p>Yet experts caution that AI is a tool, not a replacement for clinicians. Questions of
+        data privacy, algorithmic bias, and accountability remain largely unresolved.</p>`,
+      questions: [
+        { type: 'radio', text: 'According to the passage, AI image analysis can:',
+          opts: ['Replace all radiologists entirely', 'Match or exceed expert accuracy in some studies', 'Only be used for X-rays'], correct: 1 },
+        { type: 'radio', text: 'How early can algorithms flag breast cancer?',
+          opts: ['Up to six months earlier', 'Up to one year earlier', 'Up to two years earlier'], correct: 2 },
+        { type: 'radio', text: 'What do experts say AI is?',
+          opts: ['A replacement for clinicians', 'A tool, not a replacement for clinicians', 'A regulatory body'], correct: 1 },
+        { type: 'fill', text: 'Complete: Questions of data ___, algorithmic bias and accountability remain unresolved.', answer: 'privacy' } ] },
+    { id: 'space-history', label: 'P3 · Space Exploration', title: 'A Short History of Space Exploration',
+      html: `<p>The age of space exploration began in earnest in 1957, when the Soviet Union launched
+        <b>Sputnik 1</b>, the first artificial satellite to orbit the Earth, triggering an intense
+        rivalry known as the Space Race.</p>
+        <p>Just four years later, in 1961, cosmonaut Yuri Gagarin became the first human to travel
+        into space. The United States responded with the ambitious <b>Apollo programme</b>,
+        culminating in 1969 when Apollo 11 landed two astronauts on the Moon.</p>
+        <p>After the Moon landings, focus shifted from competition to cooperation. The International
+        Space Station became a symbol of what humanity could achieve together in orbit.</p>
+        <p>Today, a new chapter is being written by private companies, which have dramatically
+        lowered the cost of reaching orbit through reusable rockets.</p>`,
+      questions: [
+        { type: 'radio', text: 'What did Sputnik 1 mark the start of?',
+          opts: ['The first Moon landing', 'A new era and the Space Race', 'The construction of the ISS'], correct: 1 },
+        { type: 'radio', text: 'Who was the first human to travel into space?',
+          opts: ['Neil Armstrong', 'Yuri Gagarin', 'A private astronaut'], correct: 1 },
+        { type: 'radio', text: 'What lowered the cost of reaching orbit recently?',
+          opts: ['Government subsidies', 'Reusable rockets from private companies', 'Smaller satellites'], correct: 1 },
+        { type: 'fill', text: 'Complete: Apollo 11 landed two astronauts on the surface of the ___ in 1969.', answer: 'moon' } ] },
+  ];
+  let currentPassage = 0;
+  function renderReadingChips() {
+    document.getElementById('readingChips').innerHTML = passages.map((p, i) =>
+      `<button class="chip ${i === currentPassage ? 'active' : ''}" onclick="loadPassage(${i})">${p.label}</button>`).join('');
+  }
+  function loadPassage(i) {
+    currentPassage = i;
+    const p = passages[i];
+    renderReadingChips();
+    document.getElementById('passageBox').innerHTML = `<h3>${p.title}</h3>${p.html}`;
+    let qHtml = '';
+    p.questions.forEach((q, qi) => {
+      qHtml += `<div class="q"><div class="q-text"><b>Q${qi + 1}</b> ${q.text}</div>`;
+      if (q.type === 'radio') {
+        q.opts.forEach((o, oi) => {
+          qHtml += `<label class="opt"><input type="radio" name="rp${qi}" value="${oi}" ${oi === q.correct ? 'data-correct' : ''} /> ${o}</label>`;
+        });
+      } else { qHtml += `<input class="fill" data-answer="${q.answer}" placeholder="ответ..." />`; }
+      qHtml += `</div>`;
+    });
+    qHtml += `<button class="btn primary" style="margin-top:16px" onclick="checkReading()">Проверить ответы</button>
+              <div class="result-bar" id="readResult"><span>Результат</span><span class="score">0/${p.questions.length}</span></div>`;
+    document.getElementById('readForm').innerHTML = qHtml;
+  }
+  function checkReading() {
+    const p = passages[currentPassage];
+    let correct = 0; const total = p.questions.length;
+    p.questions.forEach((q, qi) => {
+      if (q.type === 'radio') {
+        document.querySelectorAll(`#readForm input[name="rp${qi}"]`).forEach(o => {
+          o.parentElement.classList.remove('correct', 'wrong');
+          if (o.checked && o.hasAttribute('data-correct')) { o.parentElement.classList.add('correct'); correct++; }
+          else if (o.checked) { o.parentElement.classList.add('wrong'); }
+          else if (o.hasAttribute('data-correct')) { o.parentElement.classList.add('correct'); }
+        });
+      }
+    });
+    document.querySelectorAll('#readForm .fill').forEach(f => {
+      const ok = f.value.trim().toLowerCase() === f.dataset.answer.toLowerCase();
+      f.classList.remove('correct', 'wrong'); f.classList.add(ok ? 'correct' : 'wrong');
+      if (ok) correct++;
+    });
+    setResult('readResult', correct, total);
+    recordTest('Reading', correct, total);
+  }
+  function checkFill(formId, barId, moduleName) {
+    const fills = document.querySelectorAll(`#${formId} .fill`);
+    let correct = 0;
+    fills.forEach(f => {
+      const ok = f.value.trim().toLowerCase() === f.dataset.answer.toLowerCase();
+      f.classList.remove('correct', 'wrong'); f.classList.add(ok ? 'correct' : 'wrong');
+      if (ok) correct++;
+    });
+    // radios in listening
+    let radioTotal = 0;
+    document.querySelectorAll(`#${formId} .q`).forEach(q => {
+      const radios = q.querySelectorAll('input[type="radio"]');
+      if (radios.length) {
+        radioTotal++;
+        radios.forEach(o => {
+          o.parentElement.classList.remove('correct', 'wrong');
+          if (o.checked && o.hasAttribute('data-correct')) { o.parentElement.classList.add('correct'); correct++; }
+          else if (o.checked) { o.parentElement.classList.add('wrong'); }
+          else if (o.hasAttribute('data-correct')) { o.parentElement.classList.add('correct'); }
+        });
+      }
+    });
+    const total = fills.length + radioTotal;
+    setResult(barId, correct, total);
+    recordTest(moduleName, correct, total);
+  }
+
+  /* ============ LISTENING: real audio + upload fallback ============ */
+  function loadOwnAudio(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const player = document.getElementById('player');
+    player.src = url; player.load();
+    document.getElementById('audioTitle').textContent = file.name;
+    document.getElementById('audioSrcNote').textContent = 'Источник: локальный файл (твой mp3)';
+    showToast('🎧 Аудио <b>загружено</b>, плеер готов.');
+  }
+
+  /* ============ WRITING ============ */
+  const essay = document.getElementById('essay');
+  let savedTimer = null;
+  function updateEssayStats() {
+    const text = essay.value.trim();
+    const words = text ? text.split(/\s+/).length : 0;
+    const counter = document.getElementById('wordCounter');
+    counter.querySelector('b').textContent = words;
+    counter.classList.toggle('ok', words >= 250);
+    document.getElementById('charCount').textContent = essay.value.length;
+    document.getElementById('readTime').textContent = words > 0 ? Math.max(1, Math.round(words / 200)) : 0;
+  }
+  essay.addEventListener('input', () => {
+    updateEssayStats();
+    localStorage.setItem(LS.essay, essay.value);
+    const note = document.getElementById('savedNote');
+    note.textContent = '✓ сохранено';
+    clearTimeout(savedTimer); savedTimer = setTimeout(() => note.textContent = '', 1500);
+  });
+  function clearEssay() { essay.value = ''; localStorage.removeItem(LS.essay); updateEssayStats(); essay.focus(); }
+  function downloadEssay() {
+    const topic = document.getElementById('essayPrompt').textContent.trim().replace(/\s+/g, ' ');
+    const date  = new Date().toLocaleString('ru-RU');
+    const words = essay.value.trim() ? essay.value.trim().split(/\s+/).length : 0;
+    const content = `AURA IELTS — WRITING TASK 2\nДата: ${date}\nСлов: ${words}\n\nТЕМА:\n${topic}\n\nЭССЕ:\n${essay.value}\n`;
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `aura-ielts-essay-${new Date().toISOString().slice(0, 10)}.txt`;
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    showToast('⬇ Эссе <b>скачано</b>.');
+  }
+  function copyWritingPrompt() {
+    const topic = document.getElementById('essayPrompt').textContent.trim().replace(/\s+/g, ' ');
+    const text  = essay.value.trim();
+    if (!text) { showToast('✍️ Сначала напиши эссе!'); return; }
+    const words = text.split(/\s+/).length;
+    const prompt =
+`You are a certified IELTS Writing examiner. Evaluate the Task 2 essay below STRICTLY against the official IELTS band descriptors. Be honest and critical — do not inflate the score.
+
+=== TASK 2 QUESTION ===
+${topic}
+
+=== CANDIDATE ESSAY (${words} words) ===
+${text}
+
+=== REQUIRED OUTPUT FORMAT ===
+1. OVERALL BAND SCORE: X.X / 9.0
+2. SCORE BY CRITERION (band 0-9 each, 2-3 sentences of justification):
+   • Task Achievement / Task Response —
+   • Coherence and Cohesion —
+   • Lexical Resource —
+   • Grammatical Range and Accuracy —
+3. DETAILED ERROR BREAKDOWN:
+   • Grammar errors: quote the exact sentence, then give the correction.
+   • Vocabulary issues: weak/repeated/wrong words → suggest stronger alternatives.
+   • Structure & cohesion problems.
+4. THREE CONCRETE IMPROVEMENTS to raise the band by 0.5–1.0.
+5. A REWRITTEN MODEL VERSION of one weak paragraph at Band 8 level.
+
+Reply in clear English. Be specific — quote my actual text when pointing out errors.`;
+    copyToClipboard(prompt, '<b>AI-промпт</b> скопирован! Вставь в ChatGPT/Claude.', '⚠️ Не удалось');
+  }
+  essay.value = localStorage.getItem(LS.essay) || '';
+  updateEssayStats();
+
+  /* ============ SPEECH SYNTHESIS ============ */
+  function speak(text) {
+    if (!('speechSynthesis' in window)) { showToast('⚠️ Синтез речи не поддерживается.'); return; }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-GB'; u.rate = 0.95;
+    const voices = window.speechSynthesis.getVoices();
+    const v = voices.find(x => /en-GB/i.test(x.lang)) || voices.find(x => /en/i.test(x.lang));
+    if (v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  }
+  function speakCue() { const c = cueCards[cueIdx]; speak(c.t + '. You should say: ' + c.p.join(', ') + '.'); }
+
+  /* ============ SPEAKING: cue cards ============ */
+  const cueCards = [
+    { t: 'Describe a skill you would like to learn.',
+      p: ['what the skill is', 'why you want to learn it', 'how you would learn it', 'and explain how it would change your life'],
+      p3: ['Do you think some skills are becoming less useful because of technology?',
+           'Should schools focus more on practical skills or academic knowledge?',
+           'Is it better to learn a skill from a teacher or by yourself?'] },
+    { t: 'Describe a memorable journey you have taken.',
+      p: ['where you went', 'who you went with', 'what you did there', 'and why it was memorable'],
+      p3: ['Why do people enjoy travelling to new places?', 'Has the way people travel changed in recent years?',
+           'Do you think travel makes people more open-minded?'] },
+    { t: 'Describe a book that influenced you.',
+      p: ['what the book is', 'when you read it', 'what it is about', 'and why it influenced you'],
+      p3: ['Are physical books still important in the digital age?', 'Should governments do more to promote reading?',
+           'Why do some people prefer films over books?'] },
+    { t: 'Describe a person you admire.',
+      p: ['who the person is', 'how you know them', 'what they do', 'and why you admire them'],
+      p3: ['What qualities make someone a good role model?', 'Do celebrities have too much influence on young people?',
+           'Is it important for children to have role models?'] },
+    { t: 'Describe a time when technology failed you.',
+      p: ['what the technology was', 'what went wrong', 'how you dealt with it', 'and how you felt afterwards'],
+      p3: ['Are we becoming too dependent on technology?', 'Who should be responsible when technology fails?',
+           'Will AI make our lives easier or more complicated?'] },
+    { t: 'Describe an environmental problem in your area.',
+      p: ['what the problem is', 'what causes it', 'how it affects people', 'and what could be done to solve it'],
+      p3: ['Should individuals or governments do more to protect the environment?', 'Is economic growth always bad for the environment?',
+           'Will future generations face worse environmental conditions?'] },
+    { t: 'Describe a piece of news that surprised you.',
+      p: ['what the news was about', 'where you heard it', 'why it surprised you', 'and how you reacted to it'],
+      p3: ['Can we trust the news we read online?', 'Should social media platforms be responsible for fake news?',
+           'How has the way people get news changed?'] },
+  ];
+  let cueIdx = 0;
+  function renderCue() {
+    document.getElementById('cueTitle').textContent = cueCards[cueIdx].t;
+    document.getElementById('cuePoints').innerHTML = cueCards[cueIdx].p.map(x => `<li>${x}</li>`).join('');
+    document.getElementById('part3List').innerHTML = cueCards[cueIdx].p3.map(q =>
+      `<div class="part3-q"><button class="mini-speak" onclick="speak(this.dataset.q)" data-q="${q.replace(/"/g, '&quot;')}">🔊</button><span>${q}</span></div>`).join('');
+  }
+  function nextCue() { cueIdx = (cueIdx + 1) % cueCards.length; renderCue(); resetSpeaking(); speakCue(); }
+
+  /* ============ SPEAKING: timers ============ */
+  function fmt(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  let speakInt = null, speakSec = 60, speakStage = 'idle';
+  function renderTimer() { document.getElementById('speakTimer').textContent = fmt(speakSec); }
+  function startSpeaking() { if (speakInt) return; if (speakStage === 'idle' || speakStage === 'done') beginPrep(); }
+  function beginPrep() {
+    speakStage = 'prep'; speakSec = 60;
+    document.getElementById('speakTimer').className = 'speak-timer prep';
+    document.getElementById('speakPhase').textContent = 'Подготовка · говори вслух заметки';
+    document.getElementById('speakStart').disabled = true;
+    renderTimer(); tick();
+  }
+  function beginAnswer() {
+    speakStage = 'answer'; speakSec = 120;
+    document.getElementById('speakTimer').className = 'speak-timer answer';
+    document.getElementById('speakPhase').textContent = 'Отвечай! · 2 минуты';
+    renderTimer(); tick();
+  }
+  function tick() {
+    speakInt = setInterval(() => {
+      speakSec--; renderTimer();
+      if (speakSec <= 0) {
+        clearInterval(speakInt); speakInt = null;
+        if (speakStage === 'prep') beginAnswer();
+        else { speakStage = 'done';
+          document.getElementById('speakPhase').textContent = '✅ Готово! Хорошая работа.';
+          document.getElementById('speakStart').disabled = false; }
+      }
+    }, 1000);
+  }
+  function resetSpeaking() {
+    clearInterval(speakInt); speakInt = null; speakStage = 'idle'; speakSec = 60;
+    document.getElementById('speakTimer').className = 'speak-timer prep';
+    document.getElementById('speakPhase').textContent = 'Нажми «Старт», чтобы начать подготовку';
+    document.getElementById('speakStart').disabled = false;
+    renderTimer();
+  }
+
+  /* ============ SPEECH RECOGNITION ============ */
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recog = null, recOn = false, finalText = '';
+  function toggleMic() {
+    if (!SR) {
+      document.getElementById('transcript').innerHTML =
+        '<span class="t-label">Транскрипт</span><span class="placeholder">⚠️ Web Speech Recognition не поддерживается. Открой в Chrome или Edge.</span>';
+      return;
+    }
+    const btn = document.getElementById('micBtn');
+    if (recOn) { recog.stop(); return; }
+    recog = new SR(); recog.lang = 'en-US'; recog.continuous = true; recog.interimResults = true; finalText = '';
+    recog.onstart = () => { recOn = true; btn.classList.add('live'); btn.textContent = '⏹ Остановить запись'; };
+    recog.onresult = (e) => {
+      let interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const tr = e.results[i][0].transcript;
+        if (e.results[i].isFinal) finalText += tr + ' '; else interim += tr;
+      }
+      const words = finalText.trim() ? finalText.trim().split(/\s+/).length : 0;
+      document.getElementById('transcript').innerHTML =
+        `<span class="t-label">Транскрипт (Web Speech) · слов: ${words}</span><span class="final">${finalText}</span><span class="interim">${interim}</span>`;
+    };
+    recog.onerror = (e) => {
+      document.getElementById('transcript').innerHTML =
+        `<span class="t-label">Транскрипт</span><span class="placeholder">⚠️ Ошибка распознавания: ${e.error}. Проверь доступ к микрофону.</span>`;
+    };
+    recog.onend = () => { recOn = false; btn.classList.remove('live'); btn.textContent = '🎙️ Включить микрофон'; };
+    recog.start();
+  }
+  function copySpeechPrompt() {
+    const topic = cueCards[cueIdx].t;
+    const points = cueCards[cueIdx].p.join('; ');
+    const transcript = finalText.trim();
+    if (!transcript) { showToast('🎙️ Сначала запиши ответ через микрофон!'); return; }
+    const words = transcript.split(/\s+/).length;
+    const prompt =
+`You are a certified IELTS Speaking examiner. Below is an auto-generated transcript of a candidate's spoken answer to an IELTS Part 2 cue card, captured by browser speech recognition. The transcript may contain recognition artefacts — treat unusual word breaks, missing words or odd substitutions as POSSIBLE pronunciation/fluency issues worth flagging.
+
+=== PART 2 CUE CARD ===
+Describe: ${topic}
+You should say: ${points}
+
+=== SPEECH-TO-TEXT TRANSCRIPT (${words} words) ===
+${transcript}
+
+=== REQUIRED OUTPUT FORMAT ===
+1. OVERALL BAND SCORE: X.X / 9.0
+2. SCORE BY CRITERION (band 0-9 each, with justification):
+   • Fluency and Coherence —
+   • Lexical Resource —
+   • Grammatical Range and Accuracy —
+   • Pronunciation (infer from likely mis-recognitions / unclear words) —
+3. GRAMMAR & VOCABULARY ERRORS: quote the phrase, then correct it.
+4. PRONUNCIATION RED FLAGS: list words the recognizer likely misheard and what to practise.
+5. WHETHER THE ANSWER COVERED ALL FOUR BULLET POINTS of the cue card.
+6. THREE ACTIONABLE TIPS to raise the band by 0.5–1.0.
+
+Reply in clear English and quote my actual words when giving feedback.`;
+    copyToClipboard(prompt, '<b>Speech AI-промпт</b> скопирован! Вставь в ChatGPT/Claude.', '⚠️ Не удалось');
+  }
+
+  /* ============ TASK BANK ============ */
+  const bank = [
+    { title: 'Urban Farming',     skill: 'Reading',   n: 4, diff: 'hard', view: 'reading',   passage: 0 },
+    { title: 'AI in Medicine',    skill: 'Reading',   n: 4, diff: 'hard', view: 'reading',   passage: 1 },
+    { title: 'Space Exploration', skill: 'Reading',   n: 4, diff: 'med',  view: 'reading',   passage: 2 },
+    { title: 'Listening Section 3',skill: 'Listening', n: 5, diff: 'med',  view: 'listening' },
+    { title: 'Opinion Essay',     skill: 'Writing',   n: 1, diff: 'med',  view: 'writing' },
+    { title: 'Cue Card Drills',   skill: 'Speaking',  n: 7, diff: 'easy', view: 'speaking' },
+  ];
+  document.getElementById('bankGrid').innerHTML = bank.map((b, i) => `
+    <div class="card click bank-item" data-i="${i}">
+      <div>
+        <div style="font-size:15px;font-weight:700">${b.title}</div>
+        <div class="meta">${b.skill} · ${b.n} заданий</div>
+      </div>
+      <span class="tag ${b.diff}">${b.diff.toUpperCase()}</span>
+    </div>`).join('');
+  document.querySelectorAll('#bankGrid .bank-item').forEach(el => {
+    el.addEventListener('click', () => {
+      const b = bank[+el.dataset.i];
+      if (b.view === 'reading' && typeof b.passage === 'number') loadPassage(b.passage);
+      switchView(b.view);
+    });
+  });
+
+  /* ============ SIMULATOR ============ */
+  let simInt = null, simSec = 3600, simRunning = false;
+  function renderSim() {
+    const c = document.getElementById('simClock');
+    c.textContent = fmt(simSec);
+    c.classList.toggle('danger', simSec <= 300);
+    const elapsed = 3600 - simSec;
+    const active = Math.min(3, Math.floor(elapsed / 900));
+    document.querySelectorAll('.sim-mod').forEach((m, i) => m.classList.toggle('live', simRunning && i === active));
+  }
+  function startSim() {
+    if (simRunning) return;
+    simRunning = true;
+    document.getElementById('simStatus').textContent = '🔴 Экзамен идёт · тишина в зале';
+    document.getElementById('simStart').disabled = true;
+    document.getElementById('simPause').disabled = false;
+    simInt = setInterval(() => {
+      simSec--; renderSim();
+      if (simSec <= 0) {
+        clearInterval(simInt); simRunning = false;
+        document.getElementById('simStatus').textContent = '⏹ Время вышло! Сдайте бланки.';
+        document.getElementById('simStart').disabled = false;
+        document.getElementById('simPause').disabled = true;
+      }
+    }, 1000);
+    renderSim();
+  }
+  function pauseSim() {
+    if (!simRunning) return;
+    clearInterval(simInt); simRunning = false;
+    document.getElementById('simStatus').textContent = '⏸ Пауза (на реальном экзамене паузы нет!)';
+    document.getElementById('simStart').disabled = false;
+    document.getElementById('simPause').disabled = true;
+    renderSim();
+  }
+  function resetSim() {
+    clearInterval(simInt); simRunning = false; simSec = 3600;
+    document.getElementById('simStatus').textContent = 'Готов к запуску';
+    document.getElementById('simStart').disabled = false;
+    document.getElementById('simPause').disabled = true;
+    renderSim();
+  }
+
+  /* ============ INIT ============ */
+  renderStreak();
+  renderHomework();
+  renderTip();
+  renderReadingChips();
+  loadPassage(0);
+  renderCue();
+  renderDashboard();
+  renderSim();
+  if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = () => {};
+</script>
+</body>
+</html>
